@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="nombre"></p>
+    <p id="formacion"></p>
+    <p id="centro"></p>
+    <script>
+        fetch("http://localhost:3003/usuario")
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("nombre").textContent = data.nombre;
+                document.getElementById("formacion").textContent = data.formacion;
+                document.getElementById("centro").textContent = data.centro;
+            });
+    </script>
+
+       <p id ="rol" ></p>
+        <p id ="nombre" ></p>
+        <p id ="activo" ></p>
+   <script>
+    fetch("http://localhost:3003/usuario")
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("rol").textContent = data.rol;
+        document.getElementById("nombre").textContent = data.nombre;
+        document.getElementById("activo").textContent = data.activo;
+    });
+
+    </script>
+</body>
+
+</html>
